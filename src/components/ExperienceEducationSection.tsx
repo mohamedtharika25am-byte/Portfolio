@@ -39,6 +39,17 @@ export function ExperienceEducationSection() {
               </li>
             ))}
           </ul>
+
+          <div className="mt-6 rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4 dark:border-emerald-400/20 dark:bg-emerald-500/5">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              Currently Developing
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+              <span className="font-semibold">KIRAHT AI</span> — Actively evolving a personal AI
+              assistant with hybrid local Ollama + Gemini failover, voice recognition, desktop
+              automation, and integrated productivity modules.
+            </p>
+          </div>
         </div>
 
         {/* Education */}

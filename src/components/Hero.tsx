@@ -101,8 +101,8 @@ export function Hero() {
           </div>
 
           <div className="animate-fade-in lg:col-span-4">
-            <div className="mx-auto max-w-xs rounded-2xl border border-slate-200 bg-white/80 p-5 shadow-sm backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/70">
-              <div className="relative aspect-square overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-slate-100 via-slate-50 to-emerald-50 dark:border-slate-800 dark:from-slate-900 dark:via-[#0e1626] dark:to-emerald-950/40">
+            <div className="mx-auto max-w-[300px] rounded-2xl border border-slate-200 bg-white/80 p-4 shadow-sm backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-slate-100 via-slate-50 to-emerald-50 dark:border-slate-800 dark:from-slate-900 dark:via-[#0e1626] dark:to-emerald-950/40">
                 {hasMoreCandidates ? (
                   <img
                     src={PROFILE.profilePhotos[photoIdx]}

@@ -47,7 +47,7 @@ export const PROFILE = {
   githubUrl: 'https://github.com/mohamedtharika25am-byte',
   linkedinUrl:
     'https://www.linkedin.com/in/mohamed-tharik-10842b380?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app',
-  profilePhotos: ['/Tharik.jpeg', '/profile.jpg', '/profile.png', '/profile.webp'],
+  profilePhotos: ['/profile.jpg', '/Tharik.jpeg', '/profile.png', '/profile.webp'],
 };
 
 export const PROGRAMMING_FOUNDATIONS: { name: string; focus: string }[] = [
@@ -171,13 +171,13 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
   {
     id: 'kiraht-ai',
     title: 'KIRAHT AI',
-    subtitle: 'Hybrid Local Ollama + Gemini Desktop Assistant',
+    subtitle: 'Personal AI Assistant · Tactical HUD, Voice & Automation',
     category: 'ai',
-    categoryLabel: 'AI Assistant & HUD',
+    categoryLabel: 'Personal AI & Systems',
     purpose:
-      'Provide a responsive personal AI assistant running locally via Ollama with cloud Gemini failover, voice input/output, and system tools.',
+      'A full personal AI assistant—beyond simple chat—combining local Ollama and Gemini reasoning with voice control, persistent memory, live system telemetry, and Windows automation.',
     description:
-      'Built from a terminal chatbot into a FastAPI + WebSocket tactical Web HUD featuring live token streaming, system telemetry gauges, deterministic offline tools (calculator, unit converter, QR, PDF reader, weather), and Windows automation.',
+      'Built from scratch from a terminal prototype into a FastAPI + WebSocket Tactical Web HUD. More than a chatbot, KIRAHT AI acts as a personal desktop assistant with hybrid Ollama (qwen2.5:3b) + Gemini failover, live CPU/RAM/Battery/Disk gauges, voice STT/TTS, calendar/alarms/timer/prayer modules, and native Windows automation tools.',
     techStack: [
       'Python',
       'FastAPI',
@@ -188,16 +188,20 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       'pywin32',
     ],
     githubUrl: 'https://github.com/mohamedtharika25am-byte/KIRAHT-AI',
-    statusLabel: 'Active Development',
+    statusLabel: 'Currently Developing',
     highlights: [
       'Dual-engine failover between local Ollama (qwen2.5:3b) and Google Gemini with permission-gated tool execution.',
-      'Hybrid STT/TTS voice pipeline combining WAV resampling, parallel ASR, and echo-loop prevention.',
-      'Deterministic zero-token tool suite for math AST evaluation, unit conversion, screenshots, and app launching.',
+      'Hybrid STT/TTS voice pipeline combining WAV resampling, parallel ASR, automatic hardware mic selection, and echo-loop prevention.',
+      'Personal productivity suite: Calendar (Indian holidays & Hijri dates), Alarms, Pomodoro Timer, Prayer schedule, and 11+ deterministic desktop tools.',
     ],
     screenshots: [
       {
         src: '/projects/kiraht-ai-hud.png',
-        caption: 'Tactical Web HUD with live CPU, RAM, Battery, Disk & Ollama/Gemini status',
+        caption: 'Personal AI Tactical HUD with live CPU, RAM, Battery, Disk & Ollama/Gemini status',
+      },
+      {
+        src: '/projects/kiraht-ai-voice.png',
+        caption: 'Fullscreen Voice-Detecting mode with automatic hardware microphone selection',
       },
       {
         src: '/projects/kiraht-ai-modules.png',
@@ -205,7 +209,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       },
       {
         src: '/projects/kiraht-ai-chat.jpg',
-        caption: 'Chat Directives stream powered by Gemini & local Ollama fallback',
+        caption: 'Personal AI directives stream covering automation, coding support, and memory',
       },
     ],
     accentFrom: '#6366f1',
