@@ -19,6 +19,7 @@ const NAV_LINKS = [
 export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [avatarError, setAvatarError] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -55,10 +56,19 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
       >
         <a
           href="#top"
-          className="inline-flex items-center gap-2 font-display text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100"
+          className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-            {PROFILE.initials}
+          <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-emerald-500/40 bg-emerald-500/10 font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+            {!avatarError ? (
+              <img
+                src="/avatar.jpg"
+                alt={PROFILE.name}
+                onError={() => setAvatarError(true)}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              PROFILE.initials
+            )}
           </span>
           <span>Mohamed Tharik</span>
           <span className="text-emerald-500">.</span>
