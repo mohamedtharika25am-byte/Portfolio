@@ -108,7 +108,7 @@ export function Hero() {
                     src={PROFILE.profilePhotos[photoIdx]}
                     alt={`${PROFILE.name} portrait`}
                     onError={handlePhotoError}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-top"
                   />
                 ) : (
                   <div

@@ -1,4 +1,4 @@
-import { ArrowUpRight, ExternalLink, Github, Info } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Github, Images, Info } from 'lucide-react';
 import { ProjectItem } from '../data/portfolio';
 
 interface ProjectCardProps {
@@ -8,6 +8,9 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, onSelect, compact = false }: ProjectCardProps) {
+  const cover = project.screenshots?.[0];
+  const screenshotCount = project.screenshots?.length ?? 0;
+
   return (
     <article className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-slate-700">
       <div>
@@ -19,6 +22,28 @@ export function ProjectCard({ project, onSelect, compact = false }: ProjectCardP
             background: `linear-gradient(90deg, ${project.accentFrom}, ${project.accentTo})`,
           }}
         />
+
+        {cover && (
+          <button
+            type="button"
+            onClick={() => onSelect(project)}
+            aria-label={`Open ${project.title} screenshots and details`}
+            className="relative block aspect-video w-full overflow-hidden border-b border-slate-200 bg-slate-950 text-left dark:border-slate-800"
+          >
+            <img
+              src={cover.src}
+              alt={`${project.title} — ${cover.caption}`}
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+            {screenshotCount > 1 && (
+              <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-md border border-slate-700/80 bg-slate-950/85 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-200 backdrop-blur-sm">
+                <Images className="h-3 w-3 text-emerald-400" />
+                <span>{screenshotCount} views</span>
+              </span>
+            )}
+          </button>
+        )}
 
         <div className={compact ? 'p-5' : 'p-6'}>
           <div className="flex flex-wrap items-center justify-between gap-2">

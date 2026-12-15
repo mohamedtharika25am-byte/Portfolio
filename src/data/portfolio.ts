@@ -1,5 +1,10 @@
 export type ProjectCategory = 'web' | 'ai' | 'mobile';
 
+export interface ProjectScreenshot {
+  src: string;
+  caption: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -13,6 +18,7 @@ export interface ProjectItem {
   liveUrl?: string;
   roleNote?: string;
   highlights: string[];
+  screenshots?: ProjectScreenshot[];
   statusLabel: string;
   accentFrom: string;
   accentTo: string;
@@ -41,7 +47,7 @@ export const PROFILE = {
   githubUrl: 'https://github.com/mohamedtharika25am-byte',
   linkedinUrl:
     'https://www.linkedin.com/in/mohamed-tharik-10842b380?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app',
-  profilePhotos: ['/profile.jpg', '/profile.png', '/profile.webp'],
+  profilePhotos: ['/Tharik.jpeg', '/profile.jpg', '/profile.png', '/profile.webp'],
 };
 
 export const PROGRAMMING_FOUNDATIONS: { name: string; focus: string }[] = [
@@ -187,6 +193,20 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       'Dual-engine failover between local Ollama (qwen2.5:3b) and Google Gemini with permission-gated tool execution.',
       'Hybrid STT/TTS voice pipeline combining WAV resampling, parallel ASR, and echo-loop prevention.',
       'Deterministic zero-token tool suite for math AST evaluation, unit conversion, screenshots, and app launching.',
+    ],
+    screenshots: [
+      {
+        src: '/projects/kiraht-ai-hud.png',
+        caption: 'Tactical Web HUD with live CPU, RAM, Battery, Disk & Ollama/Gemini status',
+      },
+      {
+        src: '/projects/kiraht-ai-modules.png',
+        caption: 'Integrated Calendar (Holidays & Hijri), Alarms, Pomodoro Timer & Prayer modules',
+      },
+      {
+        src: '/projects/kiraht-ai-chat.jpg',
+        caption: 'Chat Directives stream powered by Gemini & local Ollama fallback',
+      },
     ],
     accentFrom: '#6366f1',
     accentTo: '#0ea5e9',
