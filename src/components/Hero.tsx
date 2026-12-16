@@ -1,10 +1,17 @@
 import { useState } from 'react';
 import { ArrowDownRight, Github, Mail, MapPin, Sparkles } from 'lucide-react';
-import { PROFILE } from '../data/portfolio';
+import { PortfolioProfile } from '../hooks/usePortfolioData';
+import { AnimatedCounter } from './AnimatedCounter';
+import { TypewriterRole } from './TypewriterRole';
 
-export function Hero() {
+interface HeroProps {
+  profile: PortfolioProfile;
+  projectCount: number;
+}
+
+export function Hero({ profile, projectCount }: HeroProps) {
   const [photoIdx, setPhotoIdx] = useState(0);
-  const hasMoreCandidates = photoIdx < PROFILE.profilePhotos.length;
+  const hasMoreCandidates = photoIdx < profile.profilePhotos.length;
 
   const handlePhotoError = () => {
     setPhotoIdx((prev) => prev + 1);
@@ -26,19 +33,19 @@ export function Hero() {
 
             <div className="mb-5 inline-flex items-center gap-2 rounded-sm border border-[var(--dt-accent)]/35 bg-[var(--dt-accent-soft)] px-3 py-1.5 text-xs font-medium text-[var(--dt-accent)]">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>B.E. CSE (AI &amp; ML) · {PROFILE.studyPeriod}</span>
+              <span>B.E. CSE (AI &amp; ML) · {profile.studyPeriod}</span>
             </div>
 
             <h1 className="font-display text-4xl font-bold tracking-tight text-[var(--dt-text)] sm:text-5xl lg:text-6xl">
-              {PROFILE.name}
+              {profile.name}
             </h1>
 
-            <p className="mt-3 font-mono text-sm font-medium uppercase tracking-wider text-[var(--dt-accent)] sm:text-base">
-              {PROFILE.role}
+            <p className="mt-3 min-h-[1.75rem] font-mono text-sm font-medium uppercase tracking-wider text-[var(--dt-accent)] sm:text-base">
+              <TypewriterRole roles={profile.roles} fallback={profile.role} />
             </p>
 
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--dt-muted)] sm:text-lg">
-              {PROFILE.tagline}
+              {profile.tagline}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -51,7 +58,7 @@ export function Hero() {
               </a>
 
               <a
-                href={PROFILE.githubUrl}
+                href={profile.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-sm border border-[var(--dt-border)] bg-[var(--dt-surface)] px-5 py-3 text-sm font-semibold text-[var(--dt-text)] transition-colors hover:border-[var(--dt-border-active)] hover:bg-[var(--dt-surface-elevated)]"
@@ -71,15 +78,21 @@ export function Hero() {
 
             <div className="mt-10 grid max-w-xl grid-cols-2 gap-4 border-t border-dashed border-[var(--dt-border)] pt-6 sm:grid-cols-3">
               <div>
-                <p className="font-display text-xl font-bold text-[var(--dt-text)]">2 Years</p>
+                <p className="font-display text-xl font-bold text-[var(--dt-text)]">
+                  <AnimatedCounter target={2} suffix=" Years" />
+                </p>
                 <p className="text-xs text-[var(--dt-muted)]">Hands-on coding</p>
               </div>
               <div>
-                <p className="font-display text-xl font-bold text-[var(--dt-text)]">1+ Year</p>
+                <p className="font-display text-xl font-bold text-[var(--dt-text)]">
+                  <AnimatedCounter target={1} suffix="+ Year" />
+                </p>
                 <p className="text-xs text-[var(--dt-muted)]">Web &amp; app building</p>
               </div>
               <div className="col-span-2 sm:col-span-1">
-                <p className="font-display text-xl font-bold text-[var(--dt-text)]">4 Core</p>
+                <p className="font-display text-xl font-bold text-[var(--dt-text)]">
+                  <AnimatedCounter target={projectCount} suffix=" Core" />
+                </p>
                 <p className="text-xs text-[var(--dt-muted)]">Featured builds</p>
               </div>
             </div>
@@ -106,19 +119,19 @@ export function Hero() {
               <div className="relative aspect-[4/5] overflow-hidden rounded-sm border border-[var(--dt-border)] bg-[var(--dt-bg-alt)]">
                 {hasMoreCandidates ? (
                   <img
-                    src={PROFILE.profilePhotos[photoIdx]}
-                    alt={`${PROFILE.name} portrait`}
+                    src={profile.profilePhotos[photoIdx]}
+                    alt={`${profile.name} portrait`}
                     onError={handlePhotoError}
                     className="h-full w-full object-cover object-top"
                   />
                 ) : (
                   <div
                     role="img"
-                    aria-label={`${PROFILE.name} initials placeholder`}
+                    aria-label={`${profile.name} initials placeholder`}
                     className="flex h-full w-full flex-col items-center justify-center p-6 text-center"
                   >
                     <div className="flex h-24 w-24 items-center justify-center rounded-sm border border-[var(--dt-accent)]/40 bg-[var(--dt-accent-soft)] font-display text-3xl font-bold tracking-tight text-[var(--dt-accent)]">
-                      {PROFILE.initials}
+                      {profile.initials}
                     </div>
                     <p className="mt-4 font-mono text-xs text-[var(--dt-muted)]">
                       Add /public/profile.jpg
@@ -129,11 +142,11 @@ export function Hero() {
 
               <div className="mt-4 space-y-1.5 border-t border-dashed border-[var(--dt-border)] pt-3">
                 <p className="font-display text-base font-semibold text-[var(--dt-text)]">
-                  {PROFILE.name}
+                  {profile.name}
                 </p>
                 <p className="flex items-center gap-1.5 text-xs text-[var(--dt-muted)]">
                   <MapPin className="h-3.5 w-3.5 text-[var(--dt-accent)]" />
-                  <span>{PROFILE.institute}</span>
+                  <span>{profile.institute}</span>
                 </p>
               </div>
             </div>

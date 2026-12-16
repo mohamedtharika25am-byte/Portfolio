@@ -1,28 +1,52 @@
 import { useEffect, useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
-import { PROFILE } from '../data/portfolio';
+import { PortfolioProfile } from '../hooks/usePortfolioData';
 
 interface NavbarProps {
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
+  profile: PortfolioProfile;
 }
 
 const NAV_LINKS = [
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'GitHub', href: '#github' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'About', href: '#about', id: 'about' },
+  { label: 'Skills', href: '#skills', id: 'skills' },
+  { label: 'Experience', href: '#experience', id: 'experience' },
+  { label: 'Projects', href: '#projects', id: 'projects' },
+  { label: 'GitHub', href: '#github', id: 'github' },
+  { label: 'Contact', href: '#contact', id: 'contact' },
 ];
 
-export function Navbar({ theme, onToggleTheme }: NavbarProps) {
+export function Navbar({ theme, onToggleTheme, profile }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState<string>('');
   const [avatarError, setAvatarError] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 16);
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0);
+
+      // Scroll-spy for active section
+      let current = '';
+      for (const link of NAV_LINKS) {
+        const el = document.getElementById(link.id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 140) {
+            current = link.id;
+          }
+        }
+      }
+      setActiveSection(current);
+    };
+
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -50,6 +74,17 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         Skip to main content
       </a>
 
+      {/* Scroll progress indicator */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-transparent"
+      >
+        <div
+          className="h-full bg-[var(--dt-accent)] transition-[width] duration-75"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
+
       <nav
         aria-label="Primary navigation"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
@@ -63,12 +98,12 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
               {!avatarError ? (
                 <img
                   src="/avatar.jpg"
-                  alt={PROFILE.name}
+                  alt={profile.name}
                   onError={() => setAvatarError(true)}
                   className="h-full w-full object-cover"
                 />
               ) : (
-                PROFILE.initials
+                profile.initials
               )}
             </span>
             <span>Mohamed Tharik</span>
@@ -82,15 +117,23 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         </div>
 
         <div className="hidden items-center gap-1 md:flex">
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="rounded-sm border border-transparent px-3 py-1.5 font-mono text-xs font-medium uppercase tracking-wider text-[var(--dt-muted)] transition-colors hover:border-[var(--dt-border)] hover:bg-[var(--dt-surface-elevated)] hover:text-[var(--dt-text)]"
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? 'page' : undefined}
+                className={`rounded-sm border px-3 py-1.5 font-mono text-xs font-medium uppercase tracking-wider transition-colors ${
+                  isActive
+                    ? 'border-[var(--dt-accent)]/50 bg-[var(--dt-accent-soft)] text-[var(--dt-accent)]'
+                    : 'border-transparent text-[var(--dt-muted)] hover:border-[var(--dt-border)] hover:bg-[var(--dt-surface-elevated)] hover:text-[var(--dt-text)]'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </div>
 
         <div className="flex items-center gap-2">
