@@ -5,23 +5,58 @@
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Sun-Bleached Terminal (Light Mode) */
+  --dt-bg: #ebe6da;
+  --dt-bg-alt: #e2dcd0;
+  --dt-surface: #f4f0e6;
+  --dt-surface-elevated: #f9f6ee;
+  --dt-border: #c8c1b2;
+  --dt-border-active: rgba(46, 125, 71, 0.55);
+  --dt-text: #1c1f1d;
+  --dt-muted: #575953;
+  --dt-accent: #2e7d47;
+  --dt-accent-bright: #256a3b;
+  --dt-accent-soft: rgba(46, 125, 71, 0.12);
+  --dt-accent-glow: rgba(46, 125, 71, 0.22);
+  --dt-rust: #b45324;
+  --dt-danger: #a63a35;
+  --dt-shadow-inner: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(28, 31, 29, 0.06);
+  --dt-shadow-panel: 0 10px 24px -16px rgba(28, 31, 29, 0.22);
+}
+
+html.dark {
+  /* Doomsday Survivor Command Centre (Dark Mode) */
+  --dt-bg: #0c0d0e;
+  --dt-bg-alt: #121417;
+  --dt-surface: #171a1e;
+  --dt-surface-elevated: #1e2228;
+  --dt-border: #2c3138;
+  --dt-border-active: rgba(93, 187, 114, 0.5);
+  --dt-text: #e6e3da;
+  --dt-muted: #9a9d98;
+  --dt-accent: #5dbb72;
+  --dt-accent-bright: #74d189;
+  --dt-accent-soft: rgba(93, 187, 114, 0.11);
+  --dt-accent-glow: rgba(93, 187, 114, 0.28);
+  --dt-rust: #c96a32;
+  --dt-danger: #b84a45;
+  --dt-shadow-inner: inset 0 1px 0 rgba(230, 227, 218, 0.05), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  --dt-shadow-panel: 0 14px 32px -18px rgba(0, 0, 0, 0.85);
 }
 
 html {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
-  background-color: #f4f6f8;
-  color: #0f172a;
-}
-
-html.dark {
-  background-color: #06080a;
-  color: #e4e8ee;
+  background-color: var(--dt-bg);
+  color: var(--dt-text);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  background-color: var(--dt-bg);
+  color: var(--dt-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -34,43 +69,171 @@ h1, h2, h3, .font-display {
   font-family: var(--font-mono);
 }
 
-/* Doomsday tactical lattice grid */
+/* Faint damaged tactical grid with slight distortion */
 .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
-  background-size: 44px 44px;
+    radial-gradient(circle at 80% 20%, rgba(46, 125, 71, 0.06), transparent 42%),
+    linear-gradient(to right, rgba(28, 31, 29, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 31, 29, 0.055) 1px, transparent 1px),
+    linear-gradient(178deg, transparent 49.5%, rgba(180, 83, 36, 0.05) 50%, transparent 50.5%);
+  background-size: auto, 44px 44px, 44px 44px, 100% 180px;
 }
 
 .dark .bg-grid-pattern {
   background-image:
-    radial-gradient(circle at 80% 18%, rgba(16, 185, 129, 0.09), transparent 42%),
-    radial-gradient(circle at 12% 85%, rgba(220, 38, 38, 0.06), transparent 40%),
-    linear-gradient(to right, rgba(16, 185, 129, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
-  background-size: auto, auto, 44px 44px, 44px 44px;
+    radial-gradient(circle at 82% 18%, rgba(93, 187, 114, 0.085), transparent 40%),
+    radial-gradient(circle at 14% 84%, rgba(201, 106, 50, 0.065), transparent 36%),
+    radial-gradient(circle at 52% 100%, rgba(184, 74, 69, 0.045), transparent 45%),
+    linear-gradient(to right, rgba(93, 187, 114, 0.048) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(93, 187, 114, 0.048) 1px, transparent 1px),
+    linear-gradient(179deg, transparent 49.6%, rgba(201, 106, 50, 0.06) 50%, transparent 50.4%);
+  background-size: auto, auto, auto, 44px 44px, 44px 44px, 100% 210px;
 }
 
-/* Machined gunmetal surface sheen in dark mode */
+/* Subtle CSS scanlines overlay */
+.doom-scanlines::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(28, 31, 29, 0.025) 0px,
+    rgba(28, 31, 29, 0.025) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  opacity: 0.3;
+}
+
+.dark .doom-scanlines::before {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(230, 227, 218, 0.022) 0px,
+    rgba(230, 227, 218, 0.022) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  opacity: 0.45;
+}
+
+/* Low-opacity grain/noise texture using CSS + inline SVG only */
+.doom-noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Slow scanning-line / radar sweep */
+@keyframes doomScanSweep {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.4;
+  }
+  88% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+}
+
+.doom-radar-line {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1.5px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(93, 187, 114, 0.14) 22%,
+    rgba(93, 187, 114, 0.58) 50%,
+    rgba(201, 106, 50, 0.24) 78%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px 1px var(--dt-accent-glow);
+  animation: doomScanSweep 10s linear infinite;
+}
+
+/* Subtle signal flicker for status dots */
+@keyframes signalFlicker {
+  0%, 92%, 100% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0.45;
+  }
+  96% {
+    opacity: 0.9;
+  }
+  98% {
+    opacity: 0.6;
+  }
+}
+
+.doom-signal-dot {
+  animation: signalFlicker 4.5s ease-in-out infinite;
+}
+
+/* Clipped tactical corners */
+.doom-clip-sm {
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+/* Thin hazard-line divider */
+.doom-hazard-divider {
+  height: 3px;
+  width: 56px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--dt-rust) 0px,
+    var(--dt-rust) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  opacity: 0.7;
+}
+
+/* Durable equipment panels */
+.doom-panel {
+  position: relative;
+  background-color: var(--dt-surface);
+  border-color: var(--dt-border);
+  box-shadow: var(--dt-shadow-inner), var(--dt-shadow-panel);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
 .dark .doom-panel {
-  background-color: rgba(12, 16, 21, 0.88);
-  border-color: rgba(63, 63, 70, 0.72);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 12px 30px -16px rgba(0, 0, 0, 0.75);
+  background: linear-gradient(180deg, rgba(28, 32, 38, 0.92) 0%, rgba(21, 24, 29, 0.96) 100%);
 }
 
-.dark .doom-panel:hover {
-  border-color: rgba(16, 185, 129, 0.38);
+.doom-panel:hover {
+  border-color: var(--dt-border-active);
 }
 
-.dark .doom-cta {
-  box-shadow: 0 0 24px -6px rgba(16, 185, 129, 0.45);
+/* Active terminal control CTA */
+.doom-cta {
+  background-color: var(--dt-accent);
+  color: #0b110d;
+  box-shadow: 0 0 18px -4px var(--dt-accent-glow);
+}
+
+.doom-cta:hover {
+  background-color: var(--dt-accent-bright);
+  box-shadow: 0 0 24px -2px var(--dt-accent-glow);
 }
 
 /* Accessible focus indicator */
 :focus-visible {
-  outline: 2px solid #10b981;
+  outline: 2px solid var(--dt-accent);
   outline-offset: 2px;
 }
 
@@ -94,8 +257,13 @@ h1, h2, h3, .font-display {
   html {
     scroll-behavior: auto;
   }
-  .animate-fade-in {
+  .animate-fade-in,
+  .doom-radar-line,
+  .doom-signal-dot {
     animation: none !important;
+  }
+  .doom-radar-line {
+    display: none;
   }
   *,
   *::before,

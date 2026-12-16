@@ -24,20 +24,24 @@ export function AboutSection() {
     <section id="about" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
-            01 // About Me
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <div className="flex items-center gap-3">
+            <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-[var(--dt-accent)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--dt-rust)]" />
+              <span>SECTOR 01 // ABOUT</span>
+            </p>
+            <div aria-hidden="true" className="doom-hazard-divider" />
+          </div>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--dt-text)]">
             Focused on building things that work.
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="mt-4 text-base leading-relaxed text-[var(--dt-muted)]">
             I am a Computer Science Engineering (AI &amp; ML) student at{' '}
-            <span className="font-medium text-slate-900 dark:text-white">{PROFILE.institute}</span>{' '}
-            ({PROFILE.studyPeriod}). Over the past two years of coding—including more than a year in
+            <span className="font-medium text-[var(--dt-text)]">{PROFILE.institute}</span> (
+            {PROFILE.studyPeriod}). Over the past two years of coding—including more than a year in
             web and app development—I have focused on learning by building end-to-end projects rather
             than stopping at theory.
           </p>
-          <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="mt-4 text-base leading-relaxed text-[var(--dt-muted)]">
             Whether it is a full-stack React &amp; Supabase celebration app, a FastAPI Wi-Fi
             heatmap tool, a local LLM desktop assistant, or a Kotlin emergency SOS prototype, I care
             about clear logic, clean interfaces, and steady iteration.
@@ -50,16 +54,16 @@ export function AboutSection() {
             return (
               <div
                 key={pillar.title}
-                className="doom-panel flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-emerald-500/40 dark:border-zinc-800 dark:bg-[#0c1015]"
+                className="doom-panel doom-scanlines relative flex items-start gap-4 overflow-hidden rounded-md border p-5 hover:-translate-y-0.5"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-[var(--dt-accent)]/30 bg-[var(--dt-accent-soft)] text-[var(--dt-accent)]">
                   <Icon className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+                  <h3 className="font-display text-base font-semibold text-[var(--dt-text)]">
                     {pillar.title}
                   </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  <p className="mt-1 text-sm leading-relaxed text-[var(--dt-muted)]">
                     {pillar.text}
                   </p>
                 </div>

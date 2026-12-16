@@ -18,17 +18,24 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="border-t border-slate-200/70 bg-slate-100/50 dark:border-zinc-800/80 dark:bg-[#090c10]/80"
+      className="border-t border-[var(--dt-border)] bg-[var(--dt-bg-alt)]"
     >
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
-            08 // Contact
+          <div className="flex items-center gap-3">
+            <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-[var(--dt-accent)]">
+              <span className="doom-signal-dot h-1.5 w-1.5 rounded-full bg-[var(--dt-accent)]" />
+              <span>SECTOR 08 // CONTACT</span>
+            </p>
+            <div aria-hidden="true" className="doom-hazard-divider" />
+          </div>
+          <p className="mt-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--dt-rust)]">
+            OPEN COMMUNICATION CHANNEL
           </p>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--dt-text)]">
             Get in Touch
           </h2>
-          <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
+          <p className="mt-3 text-base text-[var(--dt-muted)]">
             Open to student collaborations, hackathons, internships, and conversations around web
             development, Android app building, and applied AI.
           </p>
@@ -36,15 +43,15 @@ export function ContactSection() {
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {/* Email Card */}
-          <div className="doom-panel flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 dark:border-zinc-800 dark:bg-[#0c1015]">
+          <div className="doom-panel doom-scanlines relative flex flex-col justify-between overflow-hidden rounded-md border p-6">
             <div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              <div className="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--dt-accent)]/30 bg-[var(--dt-accent-soft)] text-[var(--dt-accent)]">
                 <Mail className="h-5 w-5" />
               </div>
-              <h3 className="mt-4 font-display text-lg font-semibold text-slate-900 dark:text-white">
+              <h3 className="mt-4 font-display text-lg font-semibold text-[var(--dt-text)]">
                 Email
               </h3>
-              <p className="mt-1 break-all font-mono text-xs text-slate-600 dark:text-slate-300">
+              <p className="mt-1 break-all font-mono text-xs text-[var(--dt-muted)]">
                 {PROFILE.email}
               </p>
             </div>
@@ -52,7 +59,7 @@ export function ContactSection() {
             <div className="mt-5 flex items-center gap-2">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-emerald-400"
+                className="doom-cta doom-clip-sm inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-xs font-semibold transition-colors"
               >
                 <span>Send Email</span>
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -61,11 +68,11 @@ export function ContactSection() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--dt-border)] bg-[var(--dt-bg-alt)] px-3 py-2 text-xs font-semibold text-[var(--dt-text)] transition-colors hover:border-[var(--dt-border-active)]"
               >
                 {copied ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-emerald-500" />
+                    <Check className="h-3.5 w-3.5 text-[var(--dt-accent)]" />
                     <span>Copied</span>
                   </>
                 ) : (
@@ -83,21 +90,21 @@ export function ContactSection() {
             href={PROFILE.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="doom-panel group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-sky-500/40 dark:border-zinc-800 dark:bg-[#0c1015]"
+            className="doom-panel doom-scanlines group relative flex flex-col justify-between overflow-hidden rounded-md border p-6 hover:-translate-y-0.5"
           >
             <div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-500/25 bg-sky-500/10 text-sky-600 dark:text-sky-400">
+              <div className="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--dt-rust)]/35 bg-[var(--dt-rust)]/10 text-[var(--dt-rust)]">
                 <Linkedin className="h-5 w-5" />
               </div>
-              <h3 className="mt-4 font-display text-lg font-semibold text-slate-900 dark:text-white">
+              <h3 className="mt-4 font-display text-lg font-semibold text-[var(--dt-text)]">
                 LinkedIn
               </h3>
-              <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+              <p className="mt-1 text-xs text-[var(--dt-muted)]">
                 Connect for academic &amp; developer updates
               </p>
             </div>
 
-            <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 group-hover:underline dark:text-sky-400">
+            <span className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--dt-accent)] group-hover:underline">
               <span>Open LinkedIn Profile</span>
               <ExternalLink className="h-3.5 w-3.5" />
             </span>
@@ -108,21 +115,21 @@ export function ContactSection() {
             href={PROFILE.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="doom-panel group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-emerald-500/40 dark:border-zinc-800 dark:bg-[#0c1015]"
+            className="doom-panel doom-scanlines group relative flex flex-col justify-between overflow-hidden rounded-md border p-6 hover:-translate-y-0.5"
           >
             <div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 bg-slate-100 text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+              <div className="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--dt-border)] bg-[var(--dt-bg-alt)] text-[var(--dt-text)]">
                 <Github className="h-5 w-5" />
               </div>
-              <h3 className="mt-4 font-display text-lg font-semibold text-slate-900 dark:text-white">
+              <h3 className="mt-4 font-display text-lg font-semibold text-[var(--dt-text)]">
                 GitHub
               </h3>
-              <p className="mt-1 font-mono text-xs text-slate-600 dark:text-slate-400">
+              <p className="mt-1 font-mono text-xs text-[var(--dt-muted)]">
                 @{PROFILE.githubUsername}
               </p>
             </div>
 
-            <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 group-hover:underline dark:text-emerald-400">
+            <span className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--dt-accent)] group-hover:underline">
               <span>Inspect Source Code</span>
               <ExternalLink className="h-3.5 w-3.5" />
             </span>

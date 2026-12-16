@@ -12,12 +12,12 @@ export function ProjectCard({ project, onSelect, compact = false }: ProjectCardP
   const screenshotCount = project.screenshots?.length ?? 0;
 
   return (
-    <article className="doom-panel group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md dark:border-zinc-800 dark:bg-[#0c1015] dark:hover:border-emerald-500/40">
+    <article className="doom-panel doom-scanlines group relative flex h-full flex-col justify-between overflow-hidden rounded-md border hover:-translate-y-0.5">
       <div>
-        {/* Subtle top accent strip */}
+        {/* Subtle top signal strip */}
         <div
           aria-hidden="true"
-          className="h-1.5 w-full"
+          className="h-1 w-full opacity-90"
           style={{
             background: `linear-gradient(90deg, ${project.accentFrom}, ${project.accentTo})`,
           }}
@@ -28,7 +28,7 @@ export function ProjectCard({ project, onSelect, compact = false }: ProjectCardP
             type="button"
             onClick={() => onSelect(project)}
             aria-label={`Open ${project.title} screenshots and details`}
-            className="relative block aspect-video w-full overflow-hidden border-b border-slate-200 bg-slate-950 text-left dark:border-slate-800"
+            className="relative block aspect-video w-full overflow-hidden border-b border-[var(--dt-border)] bg-[#08090a] text-left"
           >
             <img
               src={cover.src}
@@ -37,8 +37,8 @@ export function ProjectCard({ project, onSelect, compact = false }: ProjectCardP
               className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
             />
             {screenshotCount > 1 && (
-              <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-md border border-slate-700/80 bg-slate-950/85 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-200 backdrop-blur-sm">
-                <Images className="h-3 w-3 text-emerald-400" />
+              <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-sm border border-[var(--dt-border)] bg-[#0c0d0e]/90 px-2 py-0.5 font-mono text-[11px] font-medium text-[#e6e3da] backdrop-blur-sm">
+                <Images className="h-3 w-3 text-[var(--dt-accent)]" />
                 <span>{screenshotCount} views</span>
               </span>
             )}
@@ -47,27 +47,24 @@ export function ProjectCard({ project, onSelect, compact = false }: ProjectCardP
 
         <div className={compact ? 'p-5' : 'p-6'}>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--dt-accent)]">
               {project.categoryLabel}
             </span>
-            <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[11px] text-slate-600 dark:border-slate-700/80 dark:bg-slate-800/80 dark:text-slate-300">
-              {project.statusLabel}
+            <span className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--dt-border)] bg-[var(--dt-bg-alt)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--dt-muted)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--dt-accent)]" />
+              <span>{project.statusLabel}</span>
             </span>
           </div>
 
-          <h3 className="mt-3 font-display text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h3 className="mt-3 font-display text-xl font-bold tracking-tight text-[var(--dt-text)]">
             {project.title}
           </h3>
-          <p className="mt-0.5 text-xs font-medium text-slate-500 dark:text-slate-400">
-            {project.subtitle}
-          </p>
+          <p className="mt-0.5 text-xs font-medium text-[var(--dt-muted)]">{project.subtitle}</p>
 
-          <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            {project.purpose}
-          </p>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--dt-muted)]">{project.purpose}</p>
 
           {project.roleNote && (
-            <p className="mt-3 rounded-lg border border-amber-500/25 bg-amber-500/5 px-3 py-2 text-xs leading-relaxed text-amber-800 dark:border-amber-400/20 dark:bg-amber-400/5 dark:text-amber-200">
+            <p className="mt-3 rounded-sm border border-[var(--dt-rust)]/35 bg-[var(--dt-rust)]/10 px-3 py-2 text-xs leading-relaxed text-[var(--dt-text)]">
               {project.roleNote}
             </p>
           )}
@@ -76,7 +73,7 @@ export function ProjectCard({ project, onSelect, compact = false }: ProjectCardP
             {project.techStack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-300"
+                className="rounded-sm border border-[var(--dt-border)] bg-[var(--dt-bg-alt)] px-2 py-0.5 font-mono text-[11px] text-[var(--dt-text)]/90"
               >
                 {tech}
               </span>
@@ -85,13 +82,13 @@ export function ProjectCard({ project, onSelect, compact = false }: ProjectCardP
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/60 px-6 py-3.5 dark:border-slate-800/80 dark:bg-slate-950/40">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-[var(--dt-border)] bg-[var(--dt-bg-alt)]/75 px-6 py-3.5">
         <div className="flex items-center gap-2">
           <a
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--dt-border)] bg-[var(--dt-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--dt-text)] transition-colors hover:border-[var(--dt-border-active)] hover:bg-[var(--dt-surface-elevated)]"
           >
             <Github className="h-3.5 w-3.5" />
             <span>Code</span>
@@ -102,7 +99,7 @@ export function ProjectCard({ project, onSelect, compact = false }: ProjectCardP
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-emerald-400"
+              className="doom-cta doom-clip-sm inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-xs font-semibold transition-colors"
             >
               <span>Live</span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -113,7 +110,7 @@ export function ProjectCard({ project, onSelect, compact = false }: ProjectCardP
         <button
           type="button"
           onClick={() => onSelect(project)}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 transition-colors hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400"
+          className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[var(--dt-muted)] transition-colors hover:text-[var(--dt-accent)]"
         >
           <Info className="h-3.5 w-3.5" />
           <span>Details</span>

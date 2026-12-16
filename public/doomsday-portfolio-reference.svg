@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#070a08"/><stop offset="0.52" stop-color="#101612"/><stop offset="1" stop-color="#080a09"/>
+    </linearGradient>
+    <linearGradient id="hero" x1="0" y1="0" x2="0" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17271c" stop-opacity=".75"/><stop offset="1" stop-color="#0e1210" stop-opacity=".15"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#94b69b" stroke-opacity=".12" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".95" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .045"/></feComponentTransfer></filter>
+    <clipPath id="panel"><path d="M0 0H356L374 18V178L356 196H0V0Z"/></clipPath>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect width="1600" height="900" filter="url(#noise)" opacity=".9"/>
+  <path d="M0 108H1600M0 111H1600" stroke="#B5E84C" stroke-opacity=".22"/>
+  <path d="M0 108H1100" stroke="#B5E84C" stroke-width="2" filter="url(#glow)"/>
+  <rect x="46" y="33" width="41" height="41" rx="8" fill="#15261A" stroke="#B5E84C" stroke-opacity=".6"/>
+  <text x="58" y="59" fill="#B5E84C" font-family="Arial, sans-serif" font-size="15" font-weight="700">MT</text>
+  <text x="105" y="59" fill="#E8EDE4" font-family="Arial, sans-serif" font-size="21" font-weight="700" letter-spacing=".5">MOHAMED THARIK</text>
+  <text x="1360" y="55" fill="#AAB2A8" font-family="monospace" font-size="12" letter-spacing="2">SYSTEM ONLINE</text>
+  <circle cx="1335" cy="51" r="5" fill="#B5E84C" filter="url(#glow)"/>
+  <rect x="46" y="143" width="1508" height="348" rx="10" fill="url(#hero)" stroke="#75957B" stroke-opacity=".32"/>
+  <path d="M46 190H58V155H93M1510 445H1544V410M46 444H80V478" stroke="#B5E84C" stroke-opacity=".72" stroke-width="2"/>
+  <text x="92" y="192" fill="#D87836" font-family="monospace" font-size="13" letter-spacing="2">TRANSMISSION RECEIVED // PORTFOLIO ARCHIVE</text>
+  <text x="92" y="270" fill="#F0F2EB" font-family="Arial, sans-serif" font-size="57" font-weight="700">Mohamed Tharik A</text>
+  <text x="95" y="313" fill="#B5E84C" font-family="monospace" font-size="18" letter-spacing="3">CSE (AI &amp; ML) STUDENT DEVELOPER</text>
+  <text x="95" y="363" fill="#C3C9C0" font-family="Arial, sans-serif" font-size="20">Building practical software, applied AI tools, and resilient digital systems.</text>
+  <g transform="translate(95 402)"><path d="M0 0H215L229 14V56H0Z" fill="#B5E84C"/><text x="22" y="35" fill="#0A0E0B" font-family="Arial, sans-serif" font-size="15" font-weight="700">ACCESS PROJECTS  ↘</text></g>
+  <g transform="translate(348 402)"><path d="M0 0H175L189 14V56H0Z" fill="#17201A" stroke="#809E84"/><text x="22" y="35" fill="#E2E8DF" font-family="Arial, sans-serif" font-size="15" font-weight="700">OPEN GITHUB</text></g>
+  <circle cx="1336" cy="315" r="115" fill="#151C17" stroke="#B5E84C" stroke-opacity=".4"/>
+  <circle cx="1336" cy="315" r="88" stroke="#B5E84C" stroke-opacity=".2" stroke-dasharray="4 7"/>
+  <path d="M1336 200V430M1221 315H1451" stroke="#B5E84C" stroke-opacity=".17"/>
+  <path d="M1336 315L1421 260A102 102 0 0 1 1432 372Z" fill="#B5E84C" fill-opacity=".09"/>
+  <circle cx="1336" cy="315" r="17" fill="#B5E84C" fill-opacity=".75" filter="url(#glow)"/>
+  <text x="1245" y="464" fill="#AAB2A8" font-family="monospace" font-size="11" letter-spacing="2">SIGNAL NODE // 01</text>
+  <text x="48" y="546" fill="#D87836" font-family="monospace" font-size="13" letter-spacing="2">ACTIVE SYSTEMS // FEATURED WORK</text>
+  <g transform="translate(46 574)">
+    <g clip-path="url(#panel)"><rect width="374" height="196" fill="#121814" stroke="#748C77"/><rect width="6" height="196" fill="#B5E84C"/><text x="26" y="35" fill="#B5E84C" font-family="monospace" font-size="11" letter-spacing="2">STATUS: DEPLOYED</text><text x="26" y="76" fill="#F0F2EB" font-family="Arial, sans-serif" font-size="25" font-weight="700">SURPRISE UNGALUKU</text><text x="26" y="109" fill="#BAC2B8" font-family="Arial, sans-serif" font-size="14">Celebration platform // web system</text><rect x="26" y="136" width="72" height="25" rx="3" fill="#273529"/><text x="38" y="153" fill="#B5E84C" font-family="monospace" font-size="10">REACT</text><rect x="107" y="136" width="88" height="25" rx="3" fill="#273529"/><text x="119" y="153" fill="#B5E84C" font-family="monospace" font-size="10">SUPABASE</text></g>
+    <g transform="translate(393)" clip-path="url(#panel)"><rect width="374" height="196" fill="#121814" stroke="#748C77"/><rect width="6" height="196" fill="#D87836"/><text x="26" y="35" fill="#D87836" font-family="monospace" font-size="11" letter-spacing="2">STATUS: PROCESSING</text><text x="26" y="76" fill="#F0F2EB" font-family="Arial, sans-serif" font-size="25" font-weight="700">WIFILENS</text><text x="26" y="109" fill="#BAC2B8" font-family="Arial, sans-serif" font-size="14">Telemetry &amp; heatmap diagnostic tool</text><rect x="26" y="136" width="72" height="25" rx="3" fill="#33291E"/><text x="37" y="153" fill="#F0B16E" font-family="monospace" font-size="10">FASTAPI</text><rect x="107" y="136" width="100" height="25" rx="3" fill="#33291E"/><text x="119" y="153" fill="#F0B16E" font-family="monospace" font-size="10">WEBSOCKETS</text></g>
+    <g transform="translate(786)" clip-path="url(#panel)"><rect width="374" height="196" fill="#121814" stroke="#748C77"/><rect width="6" height="196" fill="#B5E84C"/><text x="26" y="35" fill="#B5E84C" font-family="monospace" font-size="11" letter-spacing="2">STATUS: ACTIVE</text><text x="26" y="76" fill="#F0F2EB" font-family="Arial, sans-serif" font-size="25" font-weight="700">KIRAHT AI</text><text x="26" y="109" fill="#BAC2B8" font-family="Arial, sans-serif" font-size="14">Local + cloud assistant system</text><rect x="26" y="136" width="72" height="25" rx="3" fill="#273529"/><text x="38" y="153" fill="#B5E84C" font-family="monospace" font-size="10">OLLAMA</text><rect x="107" y="136" width="75" height="25" rx="3" fill="#273529"/><text x="119" y="153" fill="#B5E84C" font-family="monospace" font-size="10">GEMINI</text></g>
+    <g transform="translate(1179)" clip-path="url(#panel)"><rect width="374" height="196" fill="#121814" stroke="#748C77"/><rect width="6" height="196" fill="#773E35"/><text x="26" y="35" fill="#DE7667" font-family="monospace" font-size="11" letter-spacing="2">STATUS: ARCHIVED</text><text x="26" y="76" fill="#F0F2EB" font-family="Arial, sans-serif" font-size="25" font-weight="700">TERRAVAULT</text><text x="26" y="109" fill="#BAC2B8" font-family="Arial, sans-serif" font-size="14">GIS land record intelligence</text><rect x="26" y="136" width="67" height="25" rx="3" fill="#312422"/><text x="38" y="153" fill="#E7A093" font-family="monospace" font-size="10">VITE</text><rect x="102" y="136" width="78" height="25" rx="3" fill="#312422"/><text x="114" y="153" fill="#E7A093" font-family="monospace" font-size="10">LEAFLET</text></g>
+  </g>
+  <path d="M46 821H1554" stroke="#7C907D" stroke-opacity=".34"/>
+  <text x="47" y="853" fill="#849084" font-family="monospace" font-size="11" letter-spacing="2">ENGINEERING ARCHIVE // SURVIVAL INTERFACE v1.0</text>
+  <text x="1267" y="853" fill="#B5E84C" font-family="monospace" font-size="11" letter-spacing="2">SIGNAL STABLE  //  99.7%</text>
+</svg>

@@ -5,17 +5,21 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="border-y border-slate-200/70 bg-slate-100/50 dark:border-zinc-800/80 dark:bg-[#090c10]/80"
+      className="border-y border-[var(--dt-border)] bg-[var(--dt-bg-alt)]"
     >
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
-            02 // Skills
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <div className="flex items-center gap-3">
+            <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-[var(--dt-accent)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--dt-rust)]" />
+              <span>SECTOR 02 // SKILLS</span>
+            </p>
+            <div aria-hidden="true" className="doom-hazard-divider" />
+          </div>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--dt-text)]">
             Foundations &amp; Project Stack
           </h2>
-          <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
+          <p className="mt-3 text-base text-[var(--dt-muted)]">
             Core languages separated clearly from the frameworks, APIs, and platforms verified across
             published GitHub projects.
           </p>
@@ -23,18 +27,16 @@ export function SkillsSection() {
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
           {/* Programming Foundations */}
-          <div className="doom-panel rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5 dark:border-zinc-800 dark:bg-[#0c1015]">
+          <div className="doom-panel doom-scanlines relative overflow-hidden rounded-md border p-6 lg:col-span-5">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-500/25 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              <div className="flex h-9 w-9 items-center justify-center rounded-sm border border-[var(--dt-accent)]/30 bg-[var(--dt-accent-soft)] text-[var(--dt-accent)]">
                 <Terminal className="h-4 w-4" />
               </div>
               <div>
-                <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
+                <h3 className="font-display text-lg font-semibold text-[var(--dt-text)]">
                   Programming Foundations
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Confirmed core languages
-                </p>
+                <p className="text-xs text-[var(--dt-muted)]">Confirmed core languages</p>
               </div>
             </div>
 
@@ -42,30 +44,28 @@ export function SkillsSection() {
               {PROGRAMMING_FOUNDATIONS.map((lang) => (
                 <div
                   key={lang.name}
-                  className="flex items-center justify-between gap-4 rounded-xl border border-slate-200/80 bg-slate-50/70 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/50"
+                  className="flex items-center justify-between gap-4 rounded-sm border border-[var(--dt-border)] bg-[var(--dt-bg-alt)] px-4 py-3"
                 >
-                  <span className="font-mono text-sm font-semibold text-slate-900 dark:text-white">
+                  <span className="font-mono text-sm font-semibold text-[var(--dt-text)]">
                     {lang.name}
                   </span>
-                  <span className="text-right text-xs text-slate-600 dark:text-slate-400">
-                    {lang.focus}
-                  </span>
+                  <span className="text-right text-xs text-[var(--dt-muted)]">{lang.focus}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Tools Used in Projects */}
-          <div className="doom-panel rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-7 dark:border-zinc-800 dark:bg-[#0c1015]">
+          <div className="doom-panel doom-scanlines relative overflow-hidden rounded-md border p-6 lg:col-span-7">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-sky-500/25 bg-sky-500/10 text-sky-600 dark:text-sky-400">
+              <div className="flex h-9 w-9 items-center justify-center rounded-sm border border-[var(--dt-rust)]/35 bg-[var(--dt-rust)]/10 text-[var(--dt-rust)]">
                 <Wrench className="h-4 w-4" />
               </div>
               <div>
-                <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
+                <h3 className="font-display text-lg font-semibold text-[var(--dt-text)]">
                   Tools Used in Projects
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[var(--dt-muted)]">
                   Verified from repository manifests &amp; source code
                 </p>
               </div>
@@ -75,19 +75,17 @@ export function SkillsSection() {
               {PROJECT_TOOL_GROUPS.map((group) => (
                 <div
                   key={group.title}
-                  className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-950/40"
+                  className="rounded-sm border border-[var(--dt-border)] bg-[var(--dt-bg-alt)] p-4"
                 >
-                  <h4 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
+                  <h4 className="font-display text-sm font-semibold text-[var(--dt-text)]">
                     {group.title}
                   </h4>
-                  <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-                    {group.description}
-                  </p>
+                  <p className="mt-1 text-[11px] text-[var(--dt-muted)]">{group.description}</p>
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {group.items.map((tool) => (
                       <span
                         key={tool}
-                        className="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs text-slate-700 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-300"
+                        className="rounded-sm border border-[var(--dt-border)] bg-[var(--dt-surface)] px-2.5 py-1 font-mono text-xs text-[var(--dt-text)]"
                       >
                         {tool}
                       </span>

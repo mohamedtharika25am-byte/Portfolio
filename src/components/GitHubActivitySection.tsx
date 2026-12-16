@@ -4,19 +4,23 @@ import { GITHUB_HIGHLIGHTS, PROFILE } from '../data/portfolio';
 export function GitHubActivitySection() {
   return (
     <section id="github" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-      <div className="doom-panel overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 dark:border-zinc-800 dark:bg-[#0c1015]">
+      <div className="doom-panel doom-scanlines relative overflow-hidden rounded-md border p-6 sm:p-10">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
-              07 // GitHub &amp; Contributions
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+            <div className="flex items-center gap-3">
+              <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-[var(--dt-accent)]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--dt-rust)]" />
+                <span>SECTOR 07 // GITHUB &amp; CONTRIBUTIONS</span>
+              </p>
+              <div aria-hidden="true" className="doom-hazard-divider hidden sm:block" />
+            </div>
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--dt-text)] sm:text-3xl">
               Open Source, Labs &amp; Iterative Commits
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+            <p className="mt-3 text-sm leading-relaxed text-[var(--dt-muted)] sm:text-base">
               Explore full commit histories, problem-solving exercises, placement training code, and
               team collaboration repositories on GitHub under{' '}
-              <span className="font-mono font-medium text-slate-900 dark:text-white">
+              <span className="font-mono font-medium text-[var(--dt-text)]">
                 @{PROFILE.githubUsername}
               </span>
               .
@@ -28,7 +32,7 @@ export function GitHubActivitySection() {
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
+              className="doom-cta doom-clip-sm inline-flex items-center gap-2 px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider transition-colors"
             >
               <Github className="h-4 w-4" />
               <span>View GitHub Profile</span>
@@ -38,7 +42,7 @@ export function GitHubActivitySection() {
               href={`${PROFILE.githubUrl}?tab=repositories`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-2 rounded-sm border border-[var(--dt-border)] bg-[var(--dt-bg-alt)] px-5 py-3 text-sm font-semibold text-[var(--dt-text)] transition-colors hover:border-[var(--dt-border-active)]"
             >
               <GitBranch className="h-4 w-4" />
               <span>All Repositories</span>
@@ -50,15 +54,13 @@ export function GitHubActivitySection() {
           {GITHUB_HIGHLIGHTS.map((item) => (
             <div
               key={item.label}
-              className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/50"
+              className="rounded-sm border border-[var(--dt-border)] bg-[var(--dt-bg-alt)] p-4"
             >
-              <p className="font-mono text-xs text-slate-500 dark:text-slate-400">{item.label}</p>
-              <p className="mt-1 font-display text-xl font-bold text-slate-900 dark:text-white">
+              <p className="font-mono text-xs text-[var(--dt-muted)]">{item.label}</p>
+              <p className="mt-1 font-display text-xl font-bold text-[var(--dt-text)]">
                 {item.value}
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                {item.detail}
-              </p>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--dt-muted)]">{item.detail}</p>
             </div>
           ))}
         </div>

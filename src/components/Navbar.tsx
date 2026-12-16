@@ -39,13 +39,13 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
     <header
       className={`sticky top-0 z-40 transition-colors duration-200 ${
         scrolled
-          ? 'border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-zinc-800/90 dark:bg-[#06080a]/90'
-          : 'border-b border-transparent bg-transparent'
+          ? 'border-b border-[var(--dt-border)] bg-[var(--dt-surface)]/95 backdrop-blur-md'
+          : 'border-b border-[var(--dt-border)]/50 bg-[var(--dt-bg)]/85 backdrop-blur-sm'
       }`}
     >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-emerald-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-[var(--dt-accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0b110d]"
       >
         Skip to main content
       </a>
@@ -54,32 +54,39 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         aria-label="Primary navigation"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
       >
-        <a
-          href="#top"
-          className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100"
-        >
-          <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-emerald-500/40 bg-emerald-500/10 font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-            {!avatarError ? (
-              <img
-                src="/avatar.jpg"
-                alt={PROFILE.name}
-                onError={() => setAvatarError(true)}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              PROFILE.initials
-            )}
+        <div className="flex items-center gap-3">
+          <a
+            href="#top"
+            className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-[var(--dt-text)]"
+          >
+            <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-sm border border-[var(--dt-accent)]/60 bg-[var(--dt-accent-soft)] font-mono text-xs font-semibold text-[var(--dt-accent)] shadow-[0_0_12px_-3px_var(--dt-accent-glow)]">
+              {!avatarError ? (
+                <img
+                  src="/avatar.jpg"
+                  alt={PROFILE.name}
+                  onError={() => setAvatarError(true)}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                PROFILE.initials
+              )}
+            </span>
+            <span>Mohamed Tharik</span>
+            <span className="text-[var(--dt-accent)]">.</span>
+          </a>
+
+          <span className="doom-clip-sm hidden items-center gap-1.5 border border-[var(--dt-border)] bg-[var(--dt-surface-elevated)] px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-[var(--dt-accent)] sm:inline-flex">
+            <span className="doom-signal-dot h-1.5 w-1.5 rounded-full bg-[var(--dt-accent)]" />
+            <span>SYSTEM ONLINE</span>
           </span>
-          <span>Mohamed Tharik</span>
-          <span className="text-emerald-500">.</span>
-        </a>
+        </div>
 
         <div className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white"
+              className="rounded-sm border border-transparent px-3 py-1.5 font-mono text-xs font-medium uppercase tracking-wider text-[var(--dt-muted)] transition-colors hover:border-[var(--dt-border)] hover:bg-[var(--dt-surface-elevated)] hover:text-[var(--dt-text)]"
             >
               {item.label}
             </a>
@@ -91,7 +98,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             type="button"
             onClick={onToggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:text-white"
+            className="doom-clip-sm inline-flex h-10 w-10 items-center justify-center border border-[var(--dt-border)] bg-[var(--dt-surface)] text-[var(--dt-muted)] transition-colors hover:border-[var(--dt-border-active)] hover:text-[var(--dt-text)]"
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -101,7 +108,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-50 md:hidden dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-300"
+            className="doom-clip-sm inline-flex h-10 w-10 items-center justify-center border border-[var(--dt-border)] bg-[var(--dt-surface)] text-[var(--dt-muted)] transition-colors hover:border-[var(--dt-border-active)] hover:text-[var(--dt-text)] md:hidden"
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -109,14 +116,18 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
       </nav>
 
       {menuOpen && (
-        <div className="border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-md md:hidden dark:border-slate-800 dark:bg-[#090d16]/95">
+        <div className="border-t border-[var(--dt-border)] bg-[var(--dt-surface)]/95 px-4 py-3 backdrop-blur-md md:hidden">
+          <div className="mb-2 flex items-center gap-2 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[var(--dt-accent)]">
+            <span className="doom-signal-dot h-1.5 w-1.5 rounded-full bg-[var(--dt-accent)]" />
+            <span>SYSTEM ONLINE</span>
+          </div>
           <div className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-200 dark:hover:bg-slate-800/70 dark:hover:text-white"
+                className="rounded-sm px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider text-[var(--dt-muted)] hover:bg-[var(--dt-surface-elevated)] hover:text-[var(--dt-text)]"
               >
                 {item.label}
               </a>
