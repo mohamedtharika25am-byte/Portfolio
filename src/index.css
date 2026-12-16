@@ -10,13 +10,13 @@
 html {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
-  background-color: #f8fafc;
+  background-color: #f4f6f8;
   color: #0f172a;
 }
 
 html.dark {
-  background-color: #090d16;
-  color: #e2e8f0;
+  background-color: #06080a;
+  color: #e4e8ee;
 }
 
 body {
@@ -34,19 +34,38 @@ h1, h2, h3, .font-display {
   font-family: var(--font-mono);
 }
 
-/* Subtle architectural grid background for hero */
+/* Doomsday tactical lattice grid */
 .bg-grid-pattern {
   background-image:
     linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-size: 44px 44px;
 }
 
 .dark .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-  background-size: 40px 40px;
+    radial-gradient(circle at 80% 18%, rgba(16, 185, 129, 0.09), transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(220, 38, 38, 0.06), transparent 40%),
+    linear-gradient(to right, rgba(16, 185, 129, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+}
+
+/* Machined gunmetal surface sheen in dark mode */
+.dark .doom-panel {
+  background-color: rgba(12, 16, 21, 0.88);
+  border-color: rgba(63, 63, 70, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 12px 30px -16px rgba(0, 0, 0, 0.75);
+}
+
+.dark .doom-panel:hover {
+  border-color: rgba(16, 185, 129, 0.38);
+}
+
+.dark .doom-cta {
+  box-shadow: 0 0 24px -6px rgba(16, 185, 129, 0.45);
 }
 
 /* Accessible focus indicator */

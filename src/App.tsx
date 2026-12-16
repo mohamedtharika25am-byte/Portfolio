@@ -33,7 +33,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-[#090d16] dark:text-slate-100">
+    <div className="min-h-screen bg-[#f4f6f8] text-slate-900 transition-colors duration-200 dark:bg-[#06080a] dark:text-zinc-100">
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main id="main-content">
         <Hero />

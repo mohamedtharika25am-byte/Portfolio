@@ -39,7 +39,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
     <header
       className={`sticky top-0 z-40 transition-colors duration-200 ${
         scrolled
-          ? 'border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#090d16]/85'
+          ? 'border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-zinc-800/90 dark:bg-[#06080a]/90'
           : 'border-b border-transparent bg-transparent'
       }`}
     >

@@ -24,7 +24,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="border-t border-slate-200/70 bg-slate-100/50 dark:border-slate-800/70 dark:bg-slate-900/25"
+      className="border-t border-slate-200/70 bg-slate-100/50 dark:border-zinc-800/80 dark:bg-[#090c10]/80"
     >
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -44,7 +44,7 @@ export function ProjectsSection() {
           <div
             role="group"
             aria-label="Filter featured projects"
-            className="flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900/80"
+            className="flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1 dark:border-zinc-800 dark:bg-[#0c1015]"
           >
             {FILTERS.map((item) => {
               const active = filter === item.value;

@@ -4,7 +4,7 @@ import { GITHUB_HIGHLIGHTS, PROFILE } from '../data/portfolio';
 export function GitHubActivitySection() {
   return (
     <section id="github" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 dark:border-slate-800 dark:bg-slate-900/70">
+      <div className="doom-panel overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 dark:border-zinc-800 dark:bg-[#0c1015]">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">

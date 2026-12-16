@@ -13,7 +13,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="bg-grid-pattern relative overflow-hidden border-b border-slate-200/70 dark:border-slate-800/70"
+      className="bg-grid-pattern relative overflow-hidden border-b border-slate-200/70 dark:border-zinc-800/80"
     >
       <div
         aria-hidden="true"
@@ -21,7 +21,7 @@ export function Hero() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-0 h-72 w-72 rounded-full bg-sky-500/10 blur-3xl dark:bg-sky-500/10"
+        className="pointer-events-none absolute -bottom-24 left-0 h-72 w-72 rounded-full bg-red-500/10 blur-3xl dark:bg-red-600/10"
       />
 
       <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
@@ -47,7 +47,7 @@ export function Hero() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-sm transition-all hover:bg-emerald-400"
+                className="doom-cta inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-sm transition-all hover:bg-emerald-400"
               >
                 <span>View Projects</span>
                 <ArrowDownRight className="h-4 w-4" />
@@ -101,8 +101,16 @@ export function Hero() {
           </div>
 
           <div className="animate-fade-in lg:col-span-4">
-            <div className="mx-auto max-w-[300px] rounded-2xl border border-slate-200 bg-white/80 p-4 shadow-sm backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/70">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-slate-100 via-slate-50 to-emerald-50 dark:border-slate-800 dark:from-slate-900 dark:via-[#0e1626] dark:to-emerald-950/40">
+            <div className="doom-panel relative mx-auto max-w-[300px] rounded-2xl border border-slate-200 bg-white/85 p-4 shadow-sm backdrop-blur-sm dark:border-zinc-800 dark:bg-[#0c1015]/90">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -left-px -top-px h-4 w-4 rounded-tl-2xl border-l-2 border-t-2 border-emerald-500/70"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-px -right-px h-4 w-4 rounded-br-2xl border-b-2 border-r-2 border-emerald-500/70"
+              />
+              <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-slate-100 via-slate-50 to-emerald-50 dark:border-zinc-800 dark:from-zinc-950 dark:via-[#0b1015] dark:to-emerald-950/35">
                 {hasMoreCandidates ? (
                   <img
                     src={PROFILE.profilePhotos[photoIdx]}

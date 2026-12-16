@@ -13,7 +13,7 @@ export function ExperienceEducationSection() {
     <section id="experience" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <div className="grid gap-8 lg:grid-cols-2">
         {/* Experience */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900/60">
+        <div className="doom-panel rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-zinc-800 dark:bg-[#0c1015]">
           <div className="flex items-center justify-between gap-4">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
               03 // Experience
@@ -55,7 +55,7 @@ export function ExperienceEducationSection() {
         {/* Education */}
         <div
           id="education"
-          className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900/60"
+          className="doom-panel flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-zinc-800 dark:bg-[#0c1015]"
         >
           <div>
             <div className="flex items-center justify-between gap-4">

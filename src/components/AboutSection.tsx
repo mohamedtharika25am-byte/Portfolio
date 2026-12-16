@@ -50,7 +50,7 @@ export function AboutSection() {
             return (
               <div
                 key={pillar.title}
-                className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-emerald-500/40 dark:border-slate-800 dark:bg-slate-900/60"
+                className="doom-panel flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-emerald-500/40 dark:border-zinc-800 dark:bg-[#0c1015]"
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                   <Icon className="h-5 w-5" />

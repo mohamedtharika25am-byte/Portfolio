@@ -18,7 +18,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="border-t border-slate-200/70 bg-slate-100/50 dark:border-slate-800/70 dark:bg-slate-900/25"
+      className="border-t border-slate-200/70 bg-slate-100/50 dark:border-zinc-800/80 dark:bg-[#090c10]/80"
     >
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="max-w-2xl">
@@ -36,7 +36,7 @@ export function ContactSection() {
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {/* Email Card */}
-          <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
+          <div className="doom-panel flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 dark:border-zinc-800 dark:bg-[#0c1015]">
             <div>
               <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                 <Mail className="h-5 w-5" />
@@ -83,7 +83,7 @@ export function ContactSection() {
             href={PROFILE.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-sky-500/40 dark:border-slate-800 dark:bg-slate-900/70"
+            className="doom-panel group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-sky-500/40 dark:border-zinc-800 dark:bg-[#0c1015]"
           >
             <div>
               <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-500/25 bg-sky-500/10 text-sky-600 dark:text-sky-400">
@@ -108,7 +108,7 @@ export function ContactSection() {
             href={PROFILE.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-emerald-500/40 dark:border-slate-800 dark:bg-slate-900/70"
+            className="doom-panel group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-emerald-500/40 dark:border-zinc-800 dark:bg-[#0c1015]"
           >
             <div>
               <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 bg-slate-100 text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">

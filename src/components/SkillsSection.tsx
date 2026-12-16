@@ -5,7 +5,7 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="border-y border-slate-200/70 bg-slate-100/50 dark:border-slate-800/70 dark:bg-slate-900/25"
+      className="border-y border-slate-200/70 bg-slate-100/50 dark:border-zinc-800/80 dark:bg-[#090c10]/80"
     >
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="max-w-2xl">
@@ -23,7 +23,7 @@ export function SkillsSection() {
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
           {/* Programming Foundations */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900/70">
+          <div className="doom-panel rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5 dark:border-zinc-800 dark:bg-[#0c1015]">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-500/25 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                 <Terminal className="h-4 w-4" />
@@ -56,7 +56,7 @@ export function SkillsSection() {
           </div>
 
           {/* Tools Used in Projects */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900/70">
+          <div className="doom-panel rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-7 dark:border-zinc-800 dark:bg-[#0c1015]">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-sky-500/25 bg-sky-500/10 text-sky-600 dark:text-sky-400">
                 <Wrench className="h-4 w-4" />

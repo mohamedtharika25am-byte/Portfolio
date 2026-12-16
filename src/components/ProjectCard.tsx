@@ -12,7 +12,7 @@ export function ProjectCard({ project, onSelect, compact = false }: ProjectCardP
   const screenshotCount = project.screenshots?.length ?? 0;
 
   return (
-    <article className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-slate-700">
+    <article className="doom-panel group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md dark:border-zinc-800 dark:bg-[#0c1015] dark:hover:border-emerald-500/40">
       <div>
         {/* Subtle top accent strip */}
         <div
