@@ -18,8 +18,7 @@ export function GitHubActivitySection() {
               Open Source, Labs &amp; Iterative Commits
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[var(--dt-muted)] sm:text-base">
-              Explore full commit histories, problem-solving exercises, placement training code, and
-              team collaboration repositories on GitHub under{' '}
+              Browse commit histories, problem-solving practice, and project repositories under{' '}
               <span className="font-mono font-medium text-[var(--dt-text)]">
                 @{PROFILE.githubUsername}
               </span>

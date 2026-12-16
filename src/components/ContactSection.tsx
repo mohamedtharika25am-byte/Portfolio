@@ -36,8 +36,8 @@ export function ContactSection() {
             Get in Touch
           </h2>
           <p className="mt-3 text-base text-[var(--dt-muted)]">
-            Open to student collaborations, hackathons, internships, and conversations around web
-            development, Android app building, and applied AI.
+            Open to collaborations, hackathons, internships, and conversations around fullstack
+            development, DevOps, and machine learning.
           </p>
         </div>
 

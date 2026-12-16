@@ -20,8 +20,7 @@ export function SkillsSection() {
             Foundations &amp; Project Stack
           </h2>
           <p className="mt-3 text-base text-[var(--dt-muted)]">
-            Core languages separated clearly from the frameworks, APIs, and platforms verified across
-            published GitHub projects.
+            Core programming languages alongside the frameworks and tools used across my projects.
           </p>
         </div>
 

@@ -2,10 +2,10 @@ import { Briefcase, CheckCircle2, GraduationCap } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
 const EXPERIENCE_POINTS = [
-  'End-to-end project development across React/TypeScript web apps, Python FastAPI services, and Kotlin Android prototypes.',
-  'Debugging, codebase cleanup, and security hardening—including acting as lead contributor on a team CVE triage platform.',
-  'Git & GitHub workflow: branching, iterative commits, dependency management, README documentation, and Vercel deployment.',
-  'Consistent problem-solving across academic labs, LeetCode exercises, and self-initiated software builds.',
+  'Building fullstack web apps, FastAPI backends, and native Kotlin Android prototypes from scratch.',
+  'Debugging, cleaning up codebases, and shipping iterative improvements across releases.',
+  'Managing Git & GitHub workflows, dependency setups, and live Vercel deployments.',
+  'Practicing data structures and algorithms alongside college coursework.',
 ];
 
 export function ExperienceEducationSection() {

@@ -17,34 +17,16 @@ export function Hero() {
     >
       <div aria-hidden="true" className="doom-radar-line" />
 
-      {/* Subtle corner coordinate marks & thin HUD lines */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none mx-auto hidden max-w-6xl justify-between px-4 pt-4 font-mono text-[10px] tracking-widest text-[var(--dt-muted)]/70 sm:flex sm:px-6 lg:px-8"
-      >
-        <span>NODE // ARCHIVE-01</span>
-        <span className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-[var(--dt-rust)]" />
-          <span>SIGNAL // ACTIVE</span>
-        </span>
-      </div>
-
-      <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
+      <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="animate-fade-in lg:col-span-8">
             <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--dt-rust)]">
               TRANSMISSION RECEIVED // PORTFOLIO ARCHIVE
             </p>
 
-            <div className="mb-5 flex flex-wrap items-center gap-2.5">
-              <div className="doom-clip-sm inline-flex items-center gap-2 border border-[var(--dt-accent)]/35 bg-[var(--dt-accent-soft)] px-3.5 py-1.5 text-xs font-medium text-[var(--dt-accent)]">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>B.E. CSE (AI &amp; ML) · {PROFILE.studyPeriod}</span>
-              </div>
-              <span className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--dt-border)] bg-[var(--dt-surface)] px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider text-[var(--dt-accent)]">
-                <span className="doom-signal-dot h-1.5 w-1.5 rounded-full bg-[var(--dt-accent)] shadow-[0_0_8px_var(--dt-accent)]" />
-                <span>SYSTEM ONLINE</span>
-              </span>
+            <div className="mb-5 inline-flex items-center gap-2 rounded-sm border border-[var(--dt-accent)]/35 bg-[var(--dt-accent-soft)] px-3 py-1.5 text-xs font-medium text-[var(--dt-accent)]">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>B.E. CSE (AI &amp; ML) · {PROFILE.studyPeriod}</span>
             </div>
 
             <h1 className="font-display text-4xl font-bold tracking-tight text-[var(--dt-text)] sm:text-5xl lg:text-6xl">
@@ -90,17 +72,15 @@ export function Hero() {
             <div className="mt-10 grid max-w-xl grid-cols-2 gap-4 border-t border-dashed border-[var(--dt-border)] pt-6 sm:grid-cols-3">
               <div>
                 <p className="font-display text-xl font-bold text-[var(--dt-text)]">2 Years</p>
-                <p className="text-xs text-[var(--dt-muted)]">
-                  Coding experience (college start)
-                </p>
+                <p className="text-xs text-[var(--dt-muted)]">Hands-on coding</p>
               </div>
               <div>
                 <p className="font-display text-xl font-bold text-[var(--dt-text)]">1+ Year</p>
                 <p className="text-xs text-[var(--dt-muted)]">Web &amp; app building</p>
               </div>
               <div className="col-span-2 sm:col-span-1">
-                <p className="font-display text-xl font-bold text-[var(--dt-text)]">8 Verified</p>
-                <p className="text-xs text-[var(--dt-muted)]">Featured &amp; repo builds</p>
+                <p className="font-display text-xl font-bold text-[var(--dt-text)]">4 Core</p>
+                <p className="text-xs text-[var(--dt-muted)]">Featured builds</p>
               </div>
             </div>
           </div>
@@ -123,12 +103,6 @@ export function Hero() {
                 aria-hidden="true"
                 className="pointer-events-none absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-[var(--dt-accent)]"
               />
-
-              <div className="mb-2.5 flex items-center justify-between font-mono text-[10px] tracking-wider text-[var(--dt-muted)]">
-                <span>ID // ARCHIVE</span>
-                <span className="text-[var(--dt-accent)]">VERIFIED</span>
-              </div>
-
               <div className="relative aspect-[4/5] overflow-hidden rounded-sm border border-[var(--dt-border)] bg-[var(--dt-bg-alt)]">
                 {hasMoreCandidates ? (
                   <img
